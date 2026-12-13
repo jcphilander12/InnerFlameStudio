@@ -36,7 +36,7 @@ The main workflow is:
 ## Requirements
 
 - Windows 10 or 11, with a writable folder for the extracted app and its project files.
-- The complete application package, including `Launch InnerFlame Studio.cmd` and either `runtime\electron.exe` or the installed `node_modules\electron\dist\electron.exe` runtime.
+- `Launch InnerFlame Studio.cmd` and an Electron runtime installed locally (the runtime executable is deliberately not stored in this GitHub repository because it exceeds GitHub's 100 MB per-file limit).
 - Brahma Evo installed locally, with Python available as `python.exe` on `PATH` and its local `BrahmaAI` data directory.
 - Pinokio for installing and managing SENTINEL and ACE-Step UI.
 - Docker Desktop for the Kokoro CPU container.
@@ -52,22 +52,24 @@ Optional:
 
 ### Packaged application
 
-1. Extract the supplied application ZIP into a normal writable folder, for example `C:\Apps\BringIdeasStudio`. Keep the folder structure intact.
-2. Double-click **Launch InnerFlame Studio.cmd**. The launcher starts the bundled Electron runtime when present.
-3. Open **Settings** and configure the local services you plan to use. Use the app's service checks before creating a production job.
+1. Download or clone this repository and place it in a writable folder of your choice, for example `C:\Apps\BringIdeasStudio`. Keep the folder structure intact.
+2. Download the matching Windows Electron runtime from the [official Electron releases](https://github.com/electron/electron/releases). Use the version specified in `package.json` and the correct Windows architecture for your PC.
+3. Extract the **contents of the complete Electron ZIP** into the app's `runtime` folder. Create `runtime` if needed. It should contain `runtime\electron.exe` plus Electron's companion files and `resources` folder. Do not copy only `electron.exe`; the other runtime files are needed to launch.
+4. Double-click **Launch InnerFlame Studio.cmd**. The launcher looks for `runtime\electron.exe` first.
+5. Open **Settings** and configure the local services you plan to use. Use the app's service checks before creating a production job.
 
-The launcher does not install external services or model weights. Set those up in the sections below before using the matching production features.
+The Electron runtime is downloaded and kept locally on each user's computer; it is intentionally excluded from Git commits. The launcher does not install the runtime, external services, or model weights. Set those up before using the matching production features.
 
 ### Run from source
 
-Install a current Node.js LTS release, open PowerShell in the application folder, then run:
+For development, install a current Node.js LTS release, open PowerShell in the application folder, then run:
 
 ```powershell
 npm install
 npm start
 ```
 
-The source launch requires the external local services described below, just like the packaged app.
+`npm install` downloads Electron and the app dependencies into the local, Git-ignored `node_modules` folder. Then `npm start` launches the app. The source launch requires the external local services described below, just like the packaged app.
 
 ## Configure local services
 
@@ -161,7 +163,7 @@ The exact contents depend on the selected workflow and the point at which a job 
 
 | Issue | What to check |
 | --- | --- |
-| Launcher says Electron runtime is missing | Confirm the ZIP includes `runtime\electron.exe` or install dependencies with `npm install` for source use. |
+| Launcher says Electron runtime is missing | For a packaged install, extract the complete matching Windows Electron release into the app's `runtime` folder so `runtime\electron.exe` exists. For source use, run `npm install` and then `npm start`. |
 | Brahma does not receive a job | Open **Skills → Connect and test**, deploy/update the skill, restart Brahma Evo, then resend from the job. |
 | SENTINEL is offline | Open Pinokio, start SENTINEL, confirm port `42005`, and verify the selected model is installed. If XPU/CUDA reports device lost, restart SENTINEL before retrying. |
 | Kokoro container not found | Create it using the Docker command above; confirm the name is `kokoro-tts-cpu`, Docker Desktop is running, and port `8880` is free. |
@@ -172,6 +174,6 @@ The exact contents depend on the selected workflow and the point at which a job 
 
 ## Preparing a GitHub repository or ZIP
 
-Keep the app source, `README.md`, launcher, logo, required runtime files, and `docs/outputBringideastolife.mp4` together. Exclude account tokens, OAuth client secrets, local browser profiles, private logs, temporary renders, and personal project output unless you intend to share them. The demo includes application screens and channel content; review it for information you are comfortable making public before publishing the repository.
+Keep the app source, `README.md`, launcher, logo, and `docs/outputBringideastolife.mp4` in the repository. Do **not** commit `node_modules` or `runtime/electron.exe`; users install Electron locally with `npm install` or download the matching full Electron ZIP and extract it into their own `runtime` folder as described above. Exclude account tokens, OAuth client secrets, local browser profiles, private logs, temporary renders, and personal project output unless you intend to share them. The demo includes application screens and channel content; review it for information you are comfortable making public before publishing the repository.
 
 No license is declared by this README. Add a `LICENSE` file before distributing the application if you want to grant others reuse rights.
