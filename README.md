@@ -3,7 +3,7 @@
 Bring Ideas To Life is a Windows desktop studio for planning, producing, reviewing, and preparing short-form videos with locally hosted creative tools. It brings Brahma Evo, SENTINEL, Kokoro TTS, ACE-Step, FFmpeg, and an optional YouTube connection into one workflow.
 
 ![Bring Ideas To Life logo](bring-ideas-logo.png)
-
+https://github.com/jcphilander12/InnerFlameStudio/blob/main/Studio%20Preview.png?raw=true
 ## Product walkthrough
 
 [▶ Watch the application walkthrough](docs/outputBringideastolife.mp4) (MP4, approximately 22 minutes).
