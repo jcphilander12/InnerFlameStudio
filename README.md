@@ -7,7 +7,7 @@ https://github.com/jcphilander12/InnerFlameStudio/blob/main/Studio%20Preview.png
 ## Product walkthrough
 
 [▶ Watch the application walkthrough](docs/outputBringideastolife.mp4) (MP4, approximately 22 minutes).
-
+https://github.com/jcphilander12/InnerFlameStudio/raw/refs/heads/main/docs/outputBringideastolife.mp4
 The demo shows an earlier InnerFlame Studio branding state. The current app lets you switch branding in **Settings → Application branding**.
 
 ## What the application does
