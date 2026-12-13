@@ -1,0 +1,4 @@
+
+# Local dependencies and bundled Electron runtime
+/node_modules/
+/runtime/electron.exe

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' ifq-media: data:; media-src ifq-media:; style-src 'self'; script-src 'self'"><title>Bring Ideas To Life by JC Phil · Creator Studio</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar"><div class="brand"><img id="brandLogo" class="brand-logo" src="bring-ideas-logo.png" alt="Bring Ideas To Life logo"><span id="brandSymbol" class="brand-symbol flame" aria-hidden="true">◆</span><span class="brand-copy"><strong id="brandName" class="brand-name">Bring Ideas</strong><small id="brandSubtitle">TO LIFE · BY JC PHIL</small></span></div>
+<nav id="nav"><button class="current" data-page="overview"><i>◇</i> Overview</button><button data-page="production"><i>✧</i> Production</button><button data-page="jobChat"><i>▱</i> Job Chat</button><button data-page="queue"><i>▤</i> Ready to publish <span id="queueCount" class="nav-number"></span></button><button data-page="published"><i>▸</i> Published</button><button data-page="analytics"><i>↗</i> Analytics</button><button data-page="connection"><i>◎</i> Channels</button><button data-page="skills"><i>⊞</i> Skills</button><button data-page="settings"><i>⚙</i> Settings</button></nav>
+<section id="resourcePanel" class="resource-panel" aria-label="Live system resources">
+  <div class="resource-title"><strong>System resources</strong><small id="resourceUpdated">Checking…</small></div>
+  <div class="resource-meter"><span>CPU</span><strong id="cpuUsage">—</strong><meter id="cpuMeter" min="0" max="100" value="0"></meter></div>
+  <div class="resource-meter"><span>RAM</span><strong id="ramUsage">—</strong><meter id="ramMeter" min="0" max="100" value="0"></meter></div>
+  <div class="resource-meter"><span>VRAM</span><strong id="vramUsage">—</strong><meter id="vramMeter" min="0" max="100" value="0"></meter></div>
+  <div class="memory-log-title"><span>Top RAM users</span><small id="memoryLogSource"></small></div>
+  <ul id="memoryUsers" class="memory-users"><li>Loading process memory…</li></ul>
+</section>
+<div class="sidefoot"><button id="browser" data-page="studio"><i>◎</i> Studio Browser</button><button id="files"><i>▱</i> Project files</button><span class="local"><b></b> Local workspace</span></div></aside>
+<main id="main"><header class="top"><div><span id="brandWorkspace" class="eyebrow">BRING IDEAS TO LIFE · BY JC PHIL</span><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><button class="quiet" id="sync">↻ <span>Sync views</span></button><button class="channel" id="channelButton"><span>◎</span> <strong id="activeChannel">Connect channel</strong></button></div></header>
+<section id="overview" class="page">
+<div class="hero"><div class="hero-text"><span id="heroEyebrow" class="eyebrow">CREATIVE STUDIO · JC PHIL</span><h2><span id="heroHeadline">Bring ideas</span><br><em id="heroAccent">to life.</em></h2><p id="heroTagline" class="hero-tagline">Where Imagination Becomes Reality.</p><p id="heroDescription">Build, produce and publish standout video content with your connected creative workflow.</p><button id="heroAction" class="primary" data-go="production">✧ &nbsp; Start creating</button></div><div class="art" aria-hidden="true"><div class="orbit"></div><div class="device back left"></div><div class="device back right"></div><div class="device center"><div class="phone-notch"></div></div></div></div>
+<div class="stats"><article><span class="stat-icon">↗</span><div><small id="totalViewsLabel">Channel views</small><strong id="totalViews">—</strong></div></article><article><span class="stat-icon">▸</span><div><small>Public videos</small><strong id="totalPublished">0</strong></div></article><article><span class="stat-icon">▤</span><div><small>Ready to publish</small><strong id="totalQueue">0</strong></div></article><article><span class="stat-icon">✧</span><div><small>Production jobs</small><strong id="totalJobs">0</strong></div></article></div>
+<div class="section-head"><div><span class="eyebrow">RELEASE HISTORY</span><h2>Recently published</h2></div><button class="quiet" data-go="published">View library →</button></div><div id="recent" class="listing"></div>
+</section>
+<section id="production" class="page" hidden><div class="section-head"><div><span class="eyebrow">BRAHMA</span><h2>Create a production job</h2></div></div><form id="jobForm" class="panel form"><label>Category<select name="category" required><option>Mindset</option><option>Motivation</option><option>Wisdom</option><option>Focus</option><option>Growth</option></select></label><label for="durationSeconds">Complete video length <small>(30–120 seconds)</small></label><input id="durationSeconds" name="durationSeconds" type="number" min="30" max="120" step="5" value="60" required><label for="creativeBrief">Creative brief</label><div class="brief-tools"><button type="button" class="quiet" id="generateBrief">✧ Generate creative brief</button><span id="briefSource"></span></div><textarea id="creativeBrief" name="brief" required maxlength="5000" rows="4" placeholder="Describe the topic and audience. The finished video will include the story and seven original quotes."></textarea><button class="primary" type="submit">✧ &nbsp; Create job and send to Brahma</button><p>Brahma creates one complete 30–120 second video with the story and seven original quotes, plus its thumbnail, for review in Ready to publish.</p></form><div class="section-head"><h2>Brahma prompts</h2></div>
+<div id="jobToolbar" class="job-toolbar" hidden>
+  <label class="job-check"><input type="checkbox" id="selectAllJobs"> Select all</label>
+  <span id="jobSelection" aria-live="polite"></span>
+  <button type="button" class="quiet" id="copySelectedJobs">Copy selected</button>
+  <button type="button" class="quiet destructive" id="deleteSelectedJobs">Delete selected</button>
+  <button type="button" class="quiet" id="undoDeletedJobs" hidden>Undo delete</button>
+</div>
+<div id="jobList" class="listing"></div></section>
+<section id="queue" class="page" hidden><div class="section-head"><div><span class="eyebrow">REVIEW & RELEASE</span><h2>Ready to publish</h2></div><button class="quiet" id="refreshQueue">↻ Refresh queue</button></div><div id="queueToolbar" class="job-toolbar" hidden>
+  <label class="job-check"><input type="checkbox" id="selectAllVideos"> Select all</label>
+  <span id="videoSelection" aria-live="polite"></span>
+  <button type="button" class="primary" id="publishSelectedVideos">Publish selected</button>
+  <button type="button" class="quiet destructive" id="deleteSelectedVideos">Delete selected</button>
+  <button type="button" class="quiet" id="undoDeletedVideos" hidden>Undo delete</button>
+</div>
+<div id="queueList" class="listing"></div></section>
+<section id="published" class="page" hidden><div class="section-head"><div><span class="eyebrow">RELEASE HISTORY</span><h2>Published videos</h2><p id="publishedChannel" class="section-note"></p></div></div><div id="publishedCategories" class="category-cards" aria-label="Published video categories"></div><div class="section-head"><h3 id="publishedCategoryTitle">All published videos</h3></div><div id="publishedList" class="listing"></div></section>
+<section id="connection" class="page" hidden><div class="section-head"><div><span class="eyebrow">YOUTUBE</span><h2>Channel connections</h2></div></div><div class="panel settings"><div><h3>YouTube Data API</h3><p>Connect with Google for live view counts and the Publish button. This connection uses a Desktop OAuth client from a Google Cloud project with YouTube Data API v3 enabled.</p><span id="oauthState" class="badge">Client required</span></div><button class="quiet" id="import">Import client JSON</button><button class="primary" id="connect">Set up Google connection</button></div><div class="panel settings"><div><h3>Studio Browser</h3><p>Sign in and choose a channel inside the app. Brahma can inspect the Studio page and switch between channel sections.</p><span id="browserAccount" class="badge">No Studio channel linked</span></div><button class="quiet" id="browser2">Sign in with Studio Browser</button></div><div id="channels" class="listing"></div><div class="settings-help"><button class="quiet" id="cloudConsole">Open Google Cloud Credentials ↗</button></div></section>
+<section id="analytics" class="page" hidden>
+  <div class="section-head"><div><span class="eyebrow">YOUTUBE PERFORMANCE</span><h2>Video analytics</h2><p id="analyticsStatus" class="section-note"></p></div><button type="button" class="quiet" id="syncStudioViews">↻ Sync Studio views</button></div>
+  <div id="analyticsTotals" class="stats"></div>
+  <div class="section-head"><h3>Videos by views</h3></div>
+  <div id="analyticsVideos" class="listing"></div>
+  <div class="section-head"><h3>What to improve</h3></div>
+  <div id="analyticsSuggestions" class="listing"></div>
+</section><section id="settings" class="page" hidden>
+  <div class="section-head"><div><span class="eyebrow">WORKSPACE</span><h2>Settings</h2></div></div>
+  <form id="settingsForm" class="panel form">
+    <h3>Application branding</h3>
+    <label>Brand<select id="brandingSelect"><option value="bringideas">Bring Ideas To Life by JC Phil</option><option value="innerflame">InnerFlame Studio</option></select></label>
+    <p id="brandingStatus" role="status">Choose the logo, colors and app title for this workspace.</p>
+    <h3>Creative briefs</h3>
+    <label>Local language model provider<select id="llmProvider"><option value="ollama">Ollama</option><option value="lmstudio">LM Studio</option></select></label>
+    <label>Brief model<select id="llmModel"></select></label>
+    <p id="llmStatus" role="status"></p>
+    <button type="button" class="quiet" id="refreshLLM">Refresh language models</button>
+    <h3>Scene generation</h3>
+    <label>Workflow<select id="sceneMode"><option value="skill">InnerFlameQuotes production skill</option><option value="sentinel">SENTINEL photorealistic images and video</option></select></label>
+    <div id="sentinelSettings">
+      <label>SENTINEL image model<select id="imageModel"></select></label>
+      <label>SENTINEL video model<select id="videoModel"></select></label>
+      <p id="sentinelStatus" role="status"></p>
+      <button type="button" class="quiet" id="refreshSentinel">Refresh installed models</button>
+    </div>
+    <div class="save-settings"><button class="primary" type="submit">Save settings</button></div>
+  </form>
+<div class="panel settings skill-settings"><div><h3>Brahma skills</h3><p>Manage the skills available to Brahma Evo.</p></div><button type="button" class="quiet" data-page="skills">Manage skills</button></div></section>
+<section id="skills" class="page" hidden>
+  <div class="section-head skill-heading">
+    <div><h2>Brahma Evo skills</h2><p>Upload a SKILL.md file or a folder with its supporting files. To update a skill, upload a new version with the same name.</p></div>
+    <div class="row-action"><button class="quiet" id="uploadSkillFolder">Upload skill folder</button><button class="primary" id="uploadSkill">Upload skill</button></div>
+  </div>
+  <div id="skillList" class="listing" aria-label="Brahma Evo skills"></div>
+  <p id="skillMessage" class="skill-message" role="status"></p>
+  <div class="panel settings skill-settings"><div><h3>Studio production skills</h3><p>Refresh the bundled production and YouTube publishing instructions.</p></div><button class="quiet" id="deploySkills">Update bundled skills</button></div>
+  <div class="panel settings skill-settings"><div><h3>Brahma Evo MCP</h3><p id="brahmaConnection" role="status">Configure the local connector and verify Brahma Evo can discover the Studio tools.</p></div><button class="quiet" id="connectBrahma">Connect and test</button></div>
+</section>
+<section id="jobChat" class="page" hidden>
+  <div class="section-head"><div><h2>Production conversations</h2><p class="skill-message">Follow each job’s updates and preview the files Brahma shares as it works.</p></div></div>
+  <div class="job-chat-layout">
+    <div class="chat-job-strip-wrap"><button class="quiet chat-strip-control" id="chatJobsBack" aria-label="Scroll jobs left">‹</button><div id="chatJobs" class="chat-job-strip" aria-label="Production jobs"></div><button class="quiet chat-strip-control" id="chatJobsForward" aria-label="Scroll jobs right">›</button></div>
+    <div class="panel job-chat-panel">
+      <div class="job-chat-header"><div><h3 id="chatTitle">Select a job</h3><small id="chatDelivery" role="status"></small></div><div class="row-action"><button id="chatStopJob" class="quiet destructive" hidden>Stop job</button><button id="chatClear" class="quiet">Clear chat</button><button id="chatRemoveJob" class="quiet">Remove from chat</button><button id="chatResend" class="quiet" hidden>Send to Brahma</button></div></div>
+      <div id="chatTimeline" class="job-chat-timeline" role="log" aria-label="Production updates"></div>
+    </div>
+  </div>
+</section>
+<section id="studio" class="page" hidden>
+  <div class="studio-toolbar">
+    <button class="quiet" id="studioBack" aria-label="Back">‹</button>
+    <button class="quiet" id="studioReload" aria-label="Reload">↻</button>
+    <button class="quiet" id="studioHome">Studio</button>
+    <output id="studioAddress" aria-label="Browser address">studio.youtube.com</output>
+    <button class="quiet" id="studioSignIn">Google sign-in</button>
+    <button class="quiet" id="studioSystem">Open in system browser ↗</button>
+    <button class="quiet" id="studioNextUpload" hidden>Prepare next video</button><button class="primary" id="studioLink">Link this channel</button>
+  </div>
+  <div id="studioMessage" role="status">Sign in, select your YouTube channel, then choose Link this channel.</div>
+  <div id="studioViewport" aria-label="Embedded YouTube Studio"><div id="studioPlaceholder"><h3 id="studioPlaceholderTitle">Opening YouTube Studio</h3><p id="studioPlaceholderText" role="status">The sign-in page will appear here.</p><button class="quiet" id="studioRetry">↻ Try again</button></div></div>
+</section>
+</main>
+</div>
+<dialog id="preview"><div class="preview-head"><h3 id="previewTitle"></h3><button class="quiet" id="closePreview" aria-label="Close preview">✕</button></div><div class="preview-assets">
+  <video controls playsinline id="media" aria-label="Video preview"></video>
+  <figure id="previewCover" hidden><img id="previewCoverImage" alt="Thumbnail for the selected video"><figcaption>YouTube thumbnail</figcaption></figure>
+</div><p id="previewDescription"></p><p id="previewMetadata"></p></dialog>
+<dialog id="editJobDialog" class="edit-job-dialog">
+  <form id="editJobForm" class="form">
+    <div class="preview-head"><h3>Edit Brahma prompt</h3><button type="button" class="quiet" id="closeJobEditor" aria-label="Close editor">✕</button></div>
+    <label>Category<select name="category" required><option>Mindset</option><option>Motivation</option><option>Wisdom</option><option>Focus</option><option>Growth</option></select></label>
+    <label>Creative brief<textarea name="brief" required maxlength="5000" rows="5"></textarea></label>
+    <label>Prompt sent to Brahma<textarea name="prompt" required maxlength="5000" rows="4"></textarea></label>
+    <p id="editJobError" class="form-error" role="alert" hidden></p>
+    <div class="edit-job-actions"><button type="button" class="quiet" id="cancelJobEditor">Cancel</button><button class="primary" type="submit">Save update</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script></body></html>

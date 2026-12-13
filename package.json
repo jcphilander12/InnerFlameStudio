@@ -1,0 +1,1 @@
+{"name":"innerflame-studio","version":"1.0.0","description":"Bring Ideas To Life by JC Phil · local creative production studio","main":"main.cjs","private":true,"scripts":{"start":"electron .","test":"node --test"},"devDependencies":{"electron":"^45.7.0"}}
